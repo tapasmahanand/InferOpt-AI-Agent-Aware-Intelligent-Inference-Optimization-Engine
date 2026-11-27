@@ -1,0 +1,46 @@
+[project]
+name = "inferopt-ai"
+version = "0.1.0"
+description = "Workflow-aware inference gateway and optimization laboratory"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "fastapi>=0.115,<1", "uvicorn>=0.32,<1", "httpx>=0.28,<0.29",
+  "pydantic>=2.10,<3", "jsonschema>=4.23,<5", "python-dotenv>=1,<2",
+  "redis>=5.2,<8", "prometheus-client>=0.21,<1",
+  "opentelemetry-api>=1.30,<2", "opentelemetry-sdk>=1.30,<2",
+  "opentelemetry-exporter-otlp-proto-http>=1.30,<2",
+]
+
+[project.optional-dependencies]
+experiments = ["scikit-learn>=1.5,<2", "lightgbm>=4.5,<5", "xgboost>=2.1,<4", "mlflow-skinny>=3,<4"]
+embeddings = ["sentence-transformers>=4,<6"]
+load = ["locust>=2.30,<3"]
+
+langgraph = ["langgraph>=1,<2", "langchain-core>=1,<2"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1", "mypy>=1.15,<2", "types-jsonschema", "types-requests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 104
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends"]
+
+[tool.mypy]
+python_version = "3.11"
+check_untyped_defs = true
+ignore_missing_imports = true
+files = ["inferopt/ledger.py", "inferopt/scheduler.py"]
+
+[tool.uv]
+package = false

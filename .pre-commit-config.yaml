@@ -1,0 +1,14 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: Ruff
+        language: system
+        entry: .venv/bin/ruff check
+        types: [python]
+      - id: mypy
+        name: Ledger and scheduler type contracts
+        language: system
+        entry: .venv/bin/mypy
+        pass_filenames: false
+        types: [python]

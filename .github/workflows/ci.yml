@@ -1,0 +1,34 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      INFEROPT_PROVIDER: mock
+      PYTHON_DOTENV_DISABLED: "1"
+      INFEROPT_TEST_REDIS: redis://localhost:6379/0
+    services:
+      redis:
+        image: redis:8.2.1
+        ports:
+          - 6379:6379
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 2s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - run: make setup
+      - run: make test check
+      - run: npx playwright install --with-deps chromium
+        working-directory: dashboard
+      - run: npm run test:ui
+        working-directory: dashboard
+      - run: make benchmark
+      - run: .venv/bin/python ops/check_evaluation.py benchmarks/results.json

@@ -1,0 +1,15 @@
+.env
+.venv/
+.data/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+node_modules/
+dashboard/dist/
+artifacts/
+mlruns/
+*.egg-info/
+var/
+mlflow.db

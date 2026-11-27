@@ -1,0 +1,12 @@
+[
+  {"id":"BUD","title":"Workflow accounting","text":"A workflow ledger reserves resources before dispatch. Settlement charges observed usage and refunds unused capacity."},
+  {"id":"CAP","title":"Shared agent limits","text":"Both agent and workflow balances constrain each reservation. Transactions serialize concurrent updates to the balances."},
+  {"id":"SLO","title":"API deadlines","text":"The router checks predicted tail latency against the remaining deadline. The executor cancels work when its deadline expires."},
+  {"id":"SCH","title":"Stage allocation","text":"A stage allocator distributes remaining output tokens across workflow stages. Verification and writing receive larger utility weights."},
+  {"id":"ISO","title":"Cache isolation","text":"Cached responses belong to a tenant and permission scope. Tool requests bypass response caching."},
+  {"id":"VAL","title":"Evidence verification","text":"The research workflow checks cited sentences against local documents. A report needs a verified source for each claim."},
+  {"id":"LAT","title":"Observed latency","text":"Time to first token starts when the client dispatches a request. Inter-token timing uses observed output tokens and arrival times."},
+  {"id":"FIT","title":"Predictor training","text":"Training separates task families before fitting a router. Calibration and testing use independent groups."},
+  {"id":"COLD","title":"Cold starts","text":"Cold-start routing uses explicit heuristic estimates. Provider-specific observations can fit quality and latency predictors."},
+  {"id":"COST","title":"Free model pricing","text":"Zero-price inference still consumes output tokens and time. Model discovery checks input and output prices before dispatch."}
+]

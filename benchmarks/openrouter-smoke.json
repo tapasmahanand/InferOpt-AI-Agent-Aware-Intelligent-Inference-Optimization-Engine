@@ -1,0 +1,48 @@
+{
+  "provenance": "Live OpenRouter free-model smoke test",
+  "generated_at": "2026-11-26T11:01:12.355917+00:00",
+  "eligible_models": 11,
+  "runs": [
+    {
+      "model": "google/gemma-4-26b-a4b-it:free",
+      "status": "error",
+      "code": "provider_http_429",
+      "attempts": 1,
+      "latency_ms": 653.979
+    },
+    {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": "ok",
+      "correct": true,
+      "latency_ms": 3147.395,
+      "ttft_ms": 3136.575,
+      "tokens": 75,
+      "usage_complete": true,
+      "cost_usd": 0.0
+    }
+  ],
+  "earlier_probe": {
+    "generated_at": "2026-11-26T11:00:21.673099+00:00",
+    "eligible_models": 11,
+    "runs": [
+      {
+        "model": "google/gemma-4-26b-a4b-it:free",
+        "status": "ok",
+        "correct": true,
+        "latency_ms": 4038.536,
+        "ttft_ms": 4018.968,
+        "tokens": 123,
+        "usage_complete": true,
+        "cost_usd": 0.0
+      },
+      {
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "status": "error",
+        "code": "no_feasible_configuration",
+        "attempts": 0,
+        "latency_ms": 0.965
+      }
+    ],
+    "reasoning_policy": "low"
+  }
+}

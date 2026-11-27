@@ -1,0 +1,868 @@
+{
+  "generated_at": "2026-11-26T11:02:56.693397+00:00",
+  "provenance": "deterministic mock execution",
+  "source": "mock",
+  "experiment": "held-out matched-configuration replay",
+  "seed": 17,
+  "machine": {
+    "system": "Darwin",
+    "architecture": "arm64",
+    "python": "3.13.9"
+  },
+  "dataset_digest": "bab4ac32957fa1f5af6bfa4fd88c37ac8b2ec87fb8396a789e628a0a4530c859",
+  "observations": 294,
+  "tasks": 42,
+  "families": {
+    "test": [
+      "authentication",
+      "catalog-fields",
+      "data-lineage",
+      "stock-delta"
+    ],
+    "calibration": [
+      "account-finance",
+      "batch-product",
+      "route-transfer",
+      "schedule-change"
+    ],
+    "train": [
+      "area-division",
+      "budget-evidence",
+      "cache-evidence",
+      "inventory-change",
+      "latency-evidence",
+      "log-fields",
+      "maintenance-impact",
+      "project-ownership",
+      "receipt-fields",
+      "sequence-length",
+      "sequence-maximum",
+      "sequence-sum",
+      "shipping"
+    ]
+  },
+  "model_ids": [
+    "mock/large",
+    "mock/medium",
+    "mock/small"
+  ],
+  "encoder": "lexical-hash-v1",
+  "slo_ms": 60000,
+  "equivalent_prices_per_million": null,
+  "predictor": {
+    "held_out_rows": 56,
+    "quality_brier": 0.030282420136488724,
+    "raw_quality_brier": 0.06192656885912283,
+    "calibration_ece_5bin": 0.04869388570161829,
+    "latency_mae_ms": 0.04036972816273445,
+    "historical_mean_mae_ms": 0.040759528875598285,
+    "historical_p90_mae_ms": 0.09070973215524904,
+    "ewma_mae_ms": 0.04054939261489878,
+    "p90_coverage": 0.8214285714285714,
+    "output_length_mae_tokens": 1.2678571428571428,
+    "ttft_mae_ms": 0.014723884555604482,
+    "tpot_mae_ms": 0.0011997258225708994,
+    "experiments": {
+      "models": {
+        "logistic_linear": {
+          "quality_brier": 0.11192959033531194,
+          "latency_mae_ms": 0.08770701909767799
+        },
+        "random_forest": {
+          "quality_brier": 0.10827008928571429,
+          "latency_mae_ms": 0.03986114500418937
+        },
+        "xgboost": {
+          "quality_brier": 0.026522133611423703,
+          "latency_mae_ms": 0.03924248169641942
+        },
+        "lightgbm": {
+          "quality_brier": 0.053912432134497416,
+          "latency_mae_ms": 0.03924695324632186
+        },
+        "quantile_regression": {
+          "p90_coverage": 0.8928571428571429
+        }
+      },
+      "unavailable": []
+    }
+  },
+  "policies": [
+    {
+      "policy": "strongest",
+      "tasks": 8,
+      "success_rate": 1.0,
+      "tokens": 403,
+      "usage_receipts": 8,
+      "output_tokens": 28,
+      "actual_usd": 0.0,
+      "dollars_per_success": 0.0,
+      "latency_p50_ms": 0.06508352817036211,
+      "latency_p95_ms": 0.1166062371339649,
+      "latency_p99_ms": 0.11832122574560344,
+      "slo_attainment": 1,
+      "serial_goodput_per_s": 13946.392786542765,
+      "ttft_ms": 0.022895874280948192,
+      "tpot_ms": 0.0031874988053459674,
+      "error_rate": 0,
+      "large_model_calls": 8,
+      "selection_overhead_ms": 0.13733324885834008
+    },
+    {
+      "policy": "static",
+      "tasks": 8,
+      "success_rate": 1.0,
+      "tokens": 403,
+      "usage_receipts": 8,
+      "output_tokens": 28,
+      "actual_usd": 0.0,
+      "dollars_per_success": 0.0,
+      "latency_p50_ms": 0.0695415074005723,
+      "latency_p95_ms": 0.1320141804171726,
+      "latency_p99_ms": 0.13433567190077156,
+      "slo_attainment": 1,
+      "serial_goodput_per_s": 13544.949833042243,
+      "ttft_ms": 0.01721363514661789,
+      "tpot_ms": 0.003348934114910662,
+      "error_rate": 0,
+      "large_model_calls": 0,
+      "selection_overhead_ms": 0.10507263505132869
+    },
+    {
+      "policy": "cheapest",
+      "tasks": 8,
+      "success_rate": 0.5,
+      "tokens": 393,
+      "usage_receipts": 8,
+      "output_tokens": 18,
+      "actual_usd": 0.0,
+      "dollars_per_success": 0.0,
+      "latency_p50_ms": 0.044312531827017665,
+      "latency_p95_ms": 0.09815176017582414,
+      "latency_p99_ms": 0.11169675737619399,
+      "slo_attainment": 1,
+      "serial_goodput_per_s": 9308.644566775607,
+      "ttft_ms": 0.02492174826329574,
+      "tpot_ms": null,
+      "error_rate": 0,
+      "large_model_calls": 0,
+      "selection_overhead_ms": 0.10282826406182721
+    },
+    {
+      "policy": "weighted",
+      "tasks": 8,
+      "success_rate": 1.0,
+      "tokens": 403,
+      "usage_receipts": 8,
+      "output_tokens": 28,
+      "actual_usd": 0.0,
+      "dollars_per_success": 0.0,
+      "latency_p50_ms": 0.0695415074005723,
+      "latency_p95_ms": 0.1320141804171726,
+      "latency_p99_ms": 0.13433567190077156,
+      "slo_attainment": 1,
+      "serial_goodput_per_s": 13482.197798610296,
+      "ttft_ms": 0.017328144167549908,
+      "tpot_ms": 0.003348934114910662,
+      "error_rate": 0,
+      "large_model_calls": 1,
+      "selection_overhead_ms": 0.10503127123229206
+    },
+    {
+      "policy": "rule_pareto",
+      "tasks": 8,
+      "success_rate": 1.0,
+      "tokens": 403,
+      "usage_receipts": 8,
+      "output_tokens": 28,
+      "actual_usd": 0.0,
+      "dollars_per_success": 0.0,
+      "latency_p50_ms": 0.0695415074005723,
+      "latency_p95_ms": 0.1320141804171726,
+      "latency_p99_ms": 0.13433567190077156,
+      "slo_attainment": 1,
+      "serial_goodput_per_s": 13544.949833042243,
+      "ttft_ms": 0.01721363514661789,
+      "tpot_ms": 0.003348934114910662,
+      "error_rate": 0,
+      "large_model_calls": 0,
+      "selection_overhead_ms": 0.04778111178893596
+    },
+    {
+      "policy": "pareto",
+      "tasks": 8,
+      "success_rate": 1.0,
+      "tokens": 403,
+      "usage_receipts": 8,
+      "output_tokens": 28,
+      "actual_usd": 0.0,
+      "dollars_per_success": 0.0,
+      "latency_p50_ms": 0.0695415074005723,
+      "latency_p95_ms": 0.1320141804171726,
+      "latency_p99_ms": 0.13433567190077156,
+      "slo_attainment": 1,
+      "serial_goodput_per_s": 13482.197798610296,
+      "ttft_ms": 0.017328144167549908,
+      "tpot_ms": 0.003348934114910662,
+      "error_rate": 0,
+      "large_model_calls": 1,
+      "selection_overhead_ms": 0.10340612789150327
+    },
+    {
+      "policy": "fixed_high",
+      "tasks": 8,
+      "success_rate": 1.0,
+      "tokens": 403,
+      "usage_receipts": 8,
+      "output_tokens": 28,
+      "actual_usd": 0.0,
+      "dollars_per_success": 0.0,
+      "latency_p50_ms": 0.0829164928290993,
+      "latency_p95_ms": 0.22470668191090226,
+      "latency_p99_ms": 0.22917491616681218,
+      "slo_attainment": 1,
+      "serial_goodput_per_s": 9674.96975119919,
+      "ttft_ms": 0.01646374585106969,
+      "tpot_ms": 0.0023645661713089794,
+      "error_rate": 0,
+      "large_model_calls": 1,
+      "selection_overhead_ms": 0.05581750156125054
+    }
+  ],
+  "workflows": [
+    {
+      "policy": "strongest_equal",
+      "runs": [
+        {
+          "question": "How does InferOpt control workflow budgets and enforce deadlines?",
+          "completed": true,
+          "failure": null,
+          "success": true,
+          "required_source_recall": 1.0,
+          "latency_ms": 3.4787500044330955,
+          "tokens": 1397,
+          "output_tokens": 201,
+          "stages": 6,
+          "calls": 6,
+          "escalations": 0,
+          "budget_overruns": 0,
+          "actual_usd": 0.0,
+          "stage_limits": [
+            134,
+            158,
+            196,
+            259,
+            357,
+            701
+          ],
+          "models": [
+            "mock/large",
+            "mock/large",
+            "mock/large",
+            "mock/large",
+            "mock/large",
+            "mock/large"
+          ]
+        },
+        {
+          "question": "How does cache isolation work for tool requests?",
+          "completed": true,
+          "failure": null,
+          "success": true,
+          "required_source_recall": 1.0,
+          "latency_ms": 3.0306249973364174,
+          "tokens": 1316,
+          "output_tokens": 203,
+          "stages": 6,
+          "calls": 6,
+          "escalations": 0,
+          "budget_overruns": 0,
+          "actual_usd": 0.0,
+          "stage_limits": [
+            134,
+            159,
+            197,
+            261,
+            358,
+            701
+          ],
+          "models": [
+            "mock/large",
+            "mock/large",
+            "mock/large",
+            "mock/large",
+            "mock/large",
+            "mock/large"
+          ]
+        },
+        {
+          "question": "How do training groups and calibration guide predictor accuracy?",
+          "completed": true,
+          "failure": null,
+          "success": true,
+          "required_source_recall": 1.0,
+          "latency_ms": 2.7857919922098517,
+          "tokens": 1044,
+          "output_tokens": 129,
+          "stages": 6,
+          "calls": 6,
+          "escalations": 0,
+          "budget_overruns": 0,
+          "actual_usd": 0.0,
+          "stage_limits": [
+            134,
+            158,
+            196,
+            261,
+            371,
+            752
+          ],
+          "models": [
+            "mock/large",
+            "mock/large",
+            "mock/large",
+            "mock/large",
+            "mock/large",
+            "mock/large"
+          ]
+        }
+      ],
+      "success_rate": 1,
+      "tokens": 3757,
+      "latency_p95_ms": 3.4339375037234277
+    },
+    {
+      "policy": "equal",
+      "runs": [
+        {
+          "question": "How does InferOpt control workflow budgets and enforce deadlines?",
+          "completed": true,
+          "failure": null,
+          "success": true,
+          "required_source_recall": 1.0,
+          "latency_ms": 3.6145420162938535,
+          "tokens": 1397,
+          "output_tokens": 201,
+          "stages": 6,
+          "calls": 6,
+          "escalations": 0,
+          "budget_overruns": 0,
+          "actual_usd": 0.0,
+          "stage_limits": [
+            134,
+            158,
+            196,
+            259,
+            357,
+            701
+          ],
+          "models": [
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium"
+          ]
+        },
+        {
+          "question": "How does cache isolation work for tool requests?",
+          "completed": true,
+          "failure": null,
+          "success": true,
+          "required_source_recall": 1.0,
+          "latency_ms": 4.869917000178248,
+          "tokens": 1316,
+          "output_tokens": 203,
+          "stages": 6,
+          "calls": 6,
+          "escalations": 0,
+          "budget_overruns": 0,
+          "actual_usd": 0.0,
+          "stage_limits": [
+            134,
+            159,
+            197,
+            261,
+            358,
+            701
+          ],
+          "models": [
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium"
+          ]
+        },
+        {
+          "question": "How do training groups and calibration guide predictor accuracy?",
+          "completed": true,
+          "failure": null,
+          "success": true,
+          "required_source_recall": 1.0,
+          "latency_ms": 3.2605829765088856,
+          "tokens": 1044,
+          "output_tokens": 129,
+          "stages": 6,
+          "calls": 6,
+          "escalations": 0,
+          "budget_overruns": 0,
+          "actual_usd": 0.0,
+          "stage_limits": [
+            134,
+            158,
+            196,
+            261,
+            371,
+            752
+          ],
+          "models": [
+            "mock/medium",
+            "mock/large",
+            "mock/large",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium"
+          ]
+        }
+      ],
+      "success_rate": 1,
+      "tokens": 3757,
+      "latency_p95_ms": 4.744379501789808
+    },
+    {
+      "policy": "static",
+      "runs": [
+        {
+          "question": "How does InferOpt control workflow budgets and enforce deadlines?",
+          "completed": true,
+          "failure": null,
+          "success": true,
+          "required_source_recall": 1.0,
+          "latency_ms": 3.595333022531122,
+          "tokens": 1397,
+          "output_tokens": 201,
+          "stages": 6,
+          "calls": 6,
+          "escalations": 0,
+          "budget_overruns": 0,
+          "actual_usd": 0.0,
+          "stage_limits": [
+            98,
+            96,
+            116,
+            244,
+            436,
+            701
+          ],
+          "models": [
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium"
+          ]
+        },
+        {
+          "question": "How does cache isolation work for tool requests?",
+          "completed": true,
+          "failure": null,
+          "success": true,
+          "required_source_recall": 1.0,
+          "latency_ms": 3.411208977922797,
+          "tokens": 1316,
+          "output_tokens": 203,
+          "stages": 6,
+          "calls": 6,
+          "escalations": 0,
+          "budget_overruns": 0,
+          "actual_usd": 0.0,
+          "stage_limits": [
+            98,
+            96,
+            117,
+            245,
+            437,
+            701
+          ],
+          "models": [
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium"
+          ]
+        },
+        {
+          "question": "How do training groups and calibration guide predictor accuracy?",
+          "completed": true,
+          "failure": null,
+          "success": true,
+          "required_source_recall": 1.0,
+          "latency_ms": 3.2473329920321703,
+          "tokens": 1044,
+          "output_tokens": 129,
+          "stages": 6,
+          "calls": 6,
+          "escalations": 0,
+          "budget_overruns": 0,
+          "actual_usd": 0.0,
+          "stage_limits": [
+            98,
+            96,
+            116,
+            245,
+            453,
+            752
+          ],
+          "models": [
+            "mock/medium",
+            "mock/large",
+            "mock/large",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium"
+          ]
+        }
+      ],
+      "success_rate": 1,
+      "tokens": 3757,
+      "latency_p95_ms": 3.5769206180702895
+    },
+    {
+      "policy": "dynamic",
+      "runs": [
+        {
+          "question": "How does InferOpt control workflow budgets and enforce deadlines?",
+          "completed": true,
+          "failure": null,
+          "success": true,
+          "required_source_recall": 1.0,
+          "latency_ms": 3.7243340048007667,
+          "tokens": 1397,
+          "output_tokens": 201,
+          "stages": 6,
+          "calls": 6,
+          "escalations": 0,
+          "budget_overruns": 0,
+          "actual_usd": 0.0,
+          "stage_limits": [
+            111,
+            119,
+            141,
+            298,
+            481,
+            701
+          ],
+          "models": [
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium"
+          ]
+        },
+        {
+          "question": "How does cache isolation work for tool requests?",
+          "completed": true,
+          "failure": null,
+          "success": true,
+          "required_source_recall": 1.0,
+          "latency_ms": 3.4950830158777535,
+          "tokens": 1316,
+          "output_tokens": 203,
+          "stages": 6,
+          "calls": 6,
+          "escalations": 0,
+          "budget_overruns": 0,
+          "actual_usd": 0.0,
+          "stage_limits": [
+            111,
+            118,
+            142,
+            300,
+            483,
+            701
+          ],
+          "models": [
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium"
+          ]
+        },
+        {
+          "question": "How do training groups and calibration guide predictor accuracy?",
+          "completed": true,
+          "failure": null,
+          "success": true,
+          "required_source_recall": 1.0,
+          "latency_ms": 3.264041035436094,
+          "tokens": 1044,
+          "output_tokens": 129,
+          "stages": 6,
+          "calls": 6,
+          "escalations": 0,
+          "budget_overruns": 0,
+          "actual_usd": 0.0,
+          "stage_limits": [
+            111,
+            114,
+            138,
+            295,
+            497,
+            752
+          ],
+          "models": [
+            "mock/medium",
+            "mock/large",
+            "mock/large",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium"
+          ]
+        }
+      ],
+      "success_rate": 1,
+      "tokens": 3757,
+      "latency_p95_ms": 3.7014089059084654
+    },
+    {
+      "policy": "utility",
+      "runs": [
+        {
+          "question": "How does InferOpt control workflow budgets and enforce deadlines?",
+          "completed": true,
+          "failure": null,
+          "success": true,
+          "required_source_recall": 1.0,
+          "latency_ms": 3.5701669985428452,
+          "tokens": 1397,
+          "output_tokens": 201,
+          "stages": 6,
+          "calls": 6,
+          "escalations": 0,
+          "budget_overruns": 0,
+          "actual_usd": 0.0,
+          "stage_limits": [
+            109,
+            115,
+            137,
+            273,
+            456,
+            701
+          ],
+          "models": [
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium"
+          ]
+        },
+        {
+          "question": "How does cache isolation work for tool requests?",
+          "completed": true,
+          "failure": null,
+          "success": true,
+          "required_source_recall": 1.0,
+          "latency_ms": 3.5042499657720327,
+          "tokens": 1316,
+          "output_tokens": 203,
+          "stages": 6,
+          "calls": 6,
+          "escalations": 0,
+          "budget_overruns": 0,
+          "actual_usd": 0.0,
+          "stage_limits": [
+            109,
+            114,
+            138,
+            275,
+            458,
+            701
+          ],
+          "models": [
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium"
+          ]
+        },
+        {
+          "question": "How do training groups and calibration guide predictor accuracy?",
+          "completed": true,
+          "failure": null,
+          "success": true,
+          "required_source_recall": 1.0,
+          "latency_ms": 3.347249992657453,
+          "tokens": 1044,
+          "output_tokens": 129,
+          "stages": 6,
+          "calls": 6,
+          "escalations": 0,
+          "budget_overruns": 0,
+          "actual_usd": 0.0,
+          "stage_limits": [
+            109,
+            113,
+            136,
+            272,
+            473,
+            752
+          ],
+          "models": [
+            "mock/medium",
+            "mock/large",
+            "mock/large",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium"
+          ]
+        }
+      ],
+      "success_rate": 1,
+      "tokens": 3757,
+      "latency_p95_ms": 3.563575295265764
+    },
+    {
+      "policy": "individual",
+      "runs": [
+        {
+          "question": "How does InferOpt control workflow budgets and enforce deadlines?",
+          "completed": true,
+          "failure": null,
+          "success": true,
+          "required_source_recall": 1.0,
+          "latency_ms": 3.5036670160479844,
+          "tokens": 1397,
+          "output_tokens": 201,
+          "stages": 6,
+          "calls": 6,
+          "escalations": 0,
+          "budget_overruns": 0,
+          "actual_usd": 0.0,
+          "stage_limits": [
+            850,
+            833,
+            827,
+            821,
+            753,
+            701
+          ],
+          "models": [
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium"
+          ]
+        },
+        {
+          "question": "How does cache isolation work for tool requests?",
+          "completed": true,
+          "failure": null,
+          "success": true,
+          "required_source_recall": 1.0,
+          "latency_ms": 3.3866249723359942,
+          "tokens": 1316,
+          "output_tokens": 203,
+          "stages": 6,
+          "calls": 6,
+          "escalations": 0,
+          "budget_overruns": 0,
+          "actual_usd": 0.0,
+          "stage_limits": [
+            850,
+            837,
+            831,
+            825,
+            755,
+            701
+          ],
+          "models": [
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium"
+          ]
+        },
+        {
+          "question": "How do training groups and calibration guide predictor accuracy?",
+          "completed": true,
+          "failure": null,
+          "success": true,
+          "required_source_recall": 1.0,
+          "latency_ms": 3.1220830278471112,
+          "tokens": 1044,
+          "output_tokens": 129,
+          "stages": 6,
+          "calls": 6,
+          "escalations": 0,
+          "budget_overruns": 0,
+          "actual_usd": 0.0,
+          "stage_limits": [
+            850,
+            833,
+            829,
+            825,
+            783,
+            752
+          ],
+          "models": [
+            "mock/large",
+            "mock/large",
+            "mock/large",
+            "mock/medium",
+            "mock/medium",
+            "mock/medium"
+          ]
+        }
+      ],
+      "success_rate": 1,
+      "tokens": 3757,
+      "latency_p95_ms": 3.4919628116767853
+    }
+  ],
+  "cache_ablation": [
+    {
+      "enabled": false,
+      "requests": 6,
+      "calls": 6,
+      "tokens": 98,
+      "correct": 6,
+      "hit_rate": 0.0,
+      "hit_precision": null,
+      "cache_types": {
+        "bypass": 6
+      }
+    },
+    {
+      "enabled": true,
+      "requests": 6,
+      "calls": 2,
+      "tokens": 32,
+      "correct": 6,
+      "hit_rate": 0.6666666666666666,
+      "hit_precision": 1.0,
+      "cache_types": {
+        "miss": 2,
+        "exact": 2,
+        "semantic": 2
+      }
+    }
+  ]
+}
